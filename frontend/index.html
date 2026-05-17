@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResearchGPT - Premium AI Research Platform</title>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- MarkedJS for dynamic Markdown compilation -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glowing ambient effects -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Application Shell Layout -->
+    <div class="app-shell">
+        
+        <!-- Left Sidebar (Collapsible on Mobile) -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header / Brand -->
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="logo-wrapper">
+                        <i data-lucide="atom" class="logo-icon animate-pulse-slow"></i>
+                        <div class="logo-glow"></div>
+                    </div>
+                    <span class="brand-name">Research<span class="brand-gradient">GPT</span></span>
+                </div>
+                <button class="btn-sidebar-close" id="btnSidebarClose" title="Close Sidebar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <!-- New Chat Navigation -->
+            <div class="sidebar-action-wrapper">
+                <button class="btn-new-chat" id="btnNewChat">
+                    <i data-lucide="plus"></i>
+                    <span>New Research Chat</span>
+                </button>
+            </div>
+
+            <!-- Sidebar Scrollable Navigation Content -->
+            <div class="sidebar-scroll-content">
+                
+                <!-- Recent Searches / Chat History Section -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title"><i data-lucide="clock"></i> Recent Searches</h3>
+                    <div class="nav-links-container" id="recentSearchesList">
+                        <!-- Dynamically populated from JS chat memory -->
+                        <div class="empty-state-text">No recent searches</div>
+                    </div>
+                </div>
+
+                <!-- Saved / Trending Research Domains Section -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title"><i data-lucide="trending-up"></i> Trending Domains</h3>
+                    <div class="nav-links-container">
+                        <a href="#" class="nav-link-item" onclick="setQuery('Latest RAG papers')">
+                            <span class="category-dot rag"></span>
+                            <span class="link-label">RAG Systems</span>
+                        </a>
+                        <a href="#" class="nav-link-item" onclick="setQuery('Explain GraphRAG')">
+                            <span class="category-dot graphrag"></span>
+                            <span class="link-label">GraphRAG Archs</span>
+                        </a>
+                        <a href="#" class="nav-link-item" onclick="setQuery('AI Agent trends')">
+                            <span class="category-dot agents"></span>
+                            <span class="link-label">Autonomous Agents</span>
+                        </a>
+                        <a href="#" class="nav-link-item" onclick="setQuery('MLOps innovations')">
+                            <span class="category-dot mlops"></span>
+                            <span class="link-label">MLOps & Evaluation</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Domain Categories Filter List -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title"><i data-lucide="grid"></i> Academic Domains</h3>
+                    <div class="categories-list">
+                        <span class="category-tag" onclick="setQuery('Large Language Models')">LLMs</span>
+                        <span class="category-tag" onclick="setQuery('Computer Vision research')">Computer Vision</span>
+                        <span class="category-tag" onclick="setQuery('NLP breakthrough papers')">NLP / Speech</span>
+                        <span class="category-tag" onclick="setQuery('Robotics AI publications')">Robotics</span>
+                        <span class="category-tag" onclick="setQuery('Healthcare AI medical papers')">Healthcare AI</span>
+                        <span class="category-tag" onclick="setQuery('Cybersecurity AI innovations')">Security</span>
+                        <span class="category-tag" onclick="setQuery('Finance AI trend analysis')">Finance AI</span>
+                        <span class="category-tag" onclick="setQuery('Blockchain algorithms')">Blockchain</span>
+                        <span class="category-tag" onclick="setQuery('DevOps deployment automation')">DevOps</span>
+                        <span class="category-tag" onclick="setQuery('Cloud Computing optimization')">Cloud</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Profile / Version Footer -->
+            <div class="sidebar-footer">
+                <div class="model-badge-wrapper">
+                    <span class="model-badge">
+                        <i data-lucide="cpu"></i> Active Model
+                    </span>
+                    <span class="model-name">Llama 3.3 Versatile</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Viewport -->
+        <div class="workspace-viewport">
+            
+            <!-- Top Dashboard Header / Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="btn-sidebar-toggle" id="btnSidebarToggle" title="Open Sidebar">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="mobile-brand">
+                        <i data-lucide="atom" class="logo-icon"></i>
+                        <span>Research<span class="brand-gradient">GPT</span></span>
+                    </div>
+                </div>
+                
+                <div class="nav-center">
+                    <div class="navbar-badges">
+                        <span class="nav-badge text-cyan">
+                            <i data-lucide="globe"></i> arXiv Registry
+                        </span>
+                        <span class="nav-badge text-purple">
+                            <i data-lucide="zap"></i> Groq Powered
+                        </span>
+                    </div>
+                </div>
+
+                <div class="nav-right">
+                    <div class="api-status connected" id="apiStatus">
+                        <span class="status-dot animate-pulse"></span>
+                        <span class="status-text">Backend Online</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Scrollable Chat Area -->
+            <main class="chat-viewport-container" id="chatViewport">
+                
+                <!-- 1. Landing Screen Welcome Pane (Shown initially when chat is empty) -->
+                <section class="welcome-pane" id="welcomePane">
+                    <div class="welcome-align">
+                        <div class="welcome-badge">
+                            <i data-lucide="sparkles"></i> World-Class Research Copilot
+                        </div>
+                        <h1 class="welcome-title">What would you like to <span class="text-gradient">research today?</span></h1>
+                        <p class="welcome-subtitle">Search, analyze, and query latest scientific papers from arXiv with state-of-the-art AI Agent summarizations.</p>
+                    </div>
+
+                    <!-- Modern Suggested Prompts Grid -->
+                    <div class="welcome-prompts-section">
+                        <h3 class="welcome-section-title"><i data-lucide="compass"></i> Explore suggested prompts</h3>
+                        <div class="prompts-grid">
+                            
+                            <div class="prompt-card" onclick="setQuery('Latest RAG papers')">
+                                <div class="prompt-card-header">
+                                    <div class="prompt-icon color-cyan"><i data-lucide="file-text"></i></div>
+                                    <h4>Latest RAG papers</h4>
+                                </div>
+                                <p>Summarize recent breakthrough studies on Retrieval-Augmented Generation.</p>
+                            </div>
+                            
+                            <div class="prompt-card" onclick="setQuery('Explain GraphRAG')">
+                                <div class="prompt-card-header">
+                                    <div class="prompt-icon color-purple"><i data-lucide="git-branch"></i></div>
+                                    <h4>Explain GraphRAG</h4>
+                                </div>
+                                <p>Analyze structured graph-based RAG indexing models and summarize concepts.</p>
+                            </div>
+
+                            <div class="prompt-card" onclick="setQuery('AI Agent trends')">
+                                <div class="prompt-card-header">
+                                    <div class="prompt-icon color-blue"><i data-lucide="cpu"></i></div>
+                                    <h4>AI Agent trends</h4>
+                                </div>
+                                <p>Explore current scientific consensus on autonomous multi-agent systems.</p>
+                            </div>
+
+                            <div class="prompt-card" onclick="setQuery('Best LLM papers')">
+                                <div class="prompt-card-header">
+                                    <div class="prompt-icon color-green"><i data-lucide="book-open"></i></div>
+                                    <h4>Best LLM papers</h4>
+                                </div>
+                                <p>Get a comprehensive summary of breakthrough LLM scaling laws.</p>
+                            </div>
+
+                            <div class="prompt-card" onclick="setQuery('MLOps innovations')">
+                                <div class="prompt-card-header">
+                                    <div class="prompt-icon color-orange"><i data-lucide="database"></i></div>
+                                    <h4>MLOps innovations</h4>
+                                </div>
+                                <p>Review current research regarding LLM evaluation & deployment pipelines.</p>
+                            </div>
+
+                            <div class="prompt-card" onclick="setQuery('Cybersecurity AI papers')">
+                                <div class="prompt-card-header">
+                                    <div class="prompt-icon color-red"><i data-lucide="shield"></i></div>
+                                    <h4>Cybersecurity AI papers</h4>
+                                </div>
+                                <p>Analyze the application of neural networks in vulnerability detection.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hot Keywords Tags Container -->
+                    <div class="trending-keywords">
+                        <span class="trending-label"><i data-lucide="hash"></i> Hot Topics:</span>
+                        <div class="tags-container">
+                            <span class="trend-tag" onclick="setQuery('Mixture of Experts MoE')">Mixture of Experts</span>
+                            <span class="trend-tag" onclick="setQuery('Healthcare AI research')">Healthcare AI</span>
+                            <span class="trend-tag" onclick="setQuery('Robotics AI papers')">Robotics AI</span>
+                            <span class="trend-tag" onclick="setQuery('DPO / RLHF alignment')">DPO Alignment</span>
+                            <span class="trend-tag" onclick="setQuery('Long Context Window')">Long Context</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Active Chat Stream (Container for conversation bubble exchanges) -->
+                <section class="chat-feed-pane hidden" id="chatFeedPane">
+                    <div class="chat-bubbles-container" id="chatBubblesContainer">
+                        <!-- Message bubbles are injected here dynamically by app.js -->
+                    </div>
+                </section>
+                
+            </main>
+
+            <!-- Bottom Floating Chat Input Area -->
+            <footer class="workspace-footer">
+                <div class="chat-input-wrapper">
+                    <form id="searchForm" class="chat-input-form">
+                        <div class="input-glow-bg"></div>
+                        <div class="input-inner">
+                            <i data-lucide="search" class="chat-input-icon"></i>
+                            <input type="text" id="searchInput" placeholder="Query papers: e.g., 'Latest RAG papers', 'Explain GraphRAG', 'AI agents trends'..." required autocomplete="off">
+                            <button type="submit" class="btn-send-message" id="btnSearch" title="Analyze Query">
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="input-caption">
+                        ResearchGPT can search over 2.4 million scientific publications in the arXiv public registry.
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>

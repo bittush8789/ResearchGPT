@@ -1,0 +1,31 @@
+# ==============================================================================
+#                 AI RESEARCH COPILOT - DOCKER COMPOSE CONFIG
+# ==============================================================================
+# Use this orchestration file to easily spin up the application in a local or 
+# production containerized environment.
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  research-copilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: research_copilot_app
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      # Pass through the Groq API key from the host shell environment or local .env file
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3) || exit(1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+phidata
+groq
+python-dotenv
+requests
